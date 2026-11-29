@@ -1,10 +1,16 @@
 # 🤖 SmartBot — AI Chat Assistant
 
-A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers common questions, tells the time and date, cracks jokes, and does simple math — all in the browser, with no server, build step, or API key needed.
+A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers common questions, tells the time and date, cracks jokes, does safe math, checks **live weather**, and — with a free Gemini key — answers **anything with real AI**. All in the browser, no server or build step needed.
+
+🌐 **Live demo:** https://ahmadlashari55.github.io/chatbot-site/
 
 ## ✨ Features
 
-- **Rule-based replies** — greetings and small talk, help and capabilities, time and date, random jokes, simple math (`What is 12 + 8?`), thanks and compliments, and friendly fallback replies when it doesn't understand a message.
+- **Real AI (optional, free)** — add a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) via the ⚙️ button and SmartBot answers any question with Gemini (models tried: `gemini-2.5-flash`, then `gemini-2.0-flash`). The key stays in your browser's localStorage only — it is never sent anywhere except Google's API. No key? The bot still works with its built-in replies.
+- **Live weather** — ask "weather in Lahore" (or any city; defaults to Rahim Yar Khan) and get real current conditions from Open-Meteo. No key needed.
+- **Safe math** — `What is 12 + 8?` or `(2+3)*4` is solved by a built-in parser, not `eval()` — no code-injection risk. Supports `+ - * / % ^` and brackets.
+- **Smart keyword matching** — greetings match whole words only, so "this" no longer triggers the "hi" reply.
+- **Rule-based replies** — greetings and small talk, help and capabilities, time and date, random jokes, thanks and compliments, and friendly fallback replies.
 - **Quick replies** — one-tap buttons for Hello, Time, Joke, and Help.
 - **Typing indicator** — the bot shows a typing animation before replying.
 - **Dark mode** — toggle it from the header, or it follows your system setting automatically.
@@ -13,22 +19,21 @@ A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers com
 - **Sound toggle** — a short notification beep when the bot replies (can be muted).
 - **Emoji shortcuts** — `:)`, `:D`, `:(`, `<3`, `:o`, and `:p` are converted to emoji.
 
-Note: SmartBot answers with built-in rules in `script.js` — it does not call an AI API. Weather questions get a link to weather.com; it does not fetch live weather data.
-
 ## 🛠️ Tech Stack
 
 - HTML (`index.html`)
 - CSS (`style.css`)
 - Vanilla JavaScript (`script.js`) — no frameworks, no dependencies
 - Google Fonts: Space Mono and DM Sans
+- Optional: Google Gemini API (free tier), Open-Meteo API (free, no key)
 
 ## 📁 Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Page structure: header, chatbox, quick replies, and input area |
-| `style.css` | All styling, including the dark theme and responsive layout |
-| `script.js` | Bot replies, typing indicator, dark mode, sound, clear/download chat |
+| `index.html` | Page structure: header, AI settings panel, chatbox, quick replies, and input area |
+| `style.css` | All styling, including the dark theme, settings panel, and responsive layout |
+| `script.js` | Local brain, safe math parser, live weather, Gemini AI, typing indicator, dark mode, sound, clear/download chat |
 
 ## 🚀 Run It Locally
 
@@ -46,6 +51,12 @@ python3 -m http.server
 ```
 
 Then open http://localhost:8000 in your browser.
+
+## 🔑 Switch on real AI (free)
+
+1. Open https://aistudio.google.com/apikey and create a free API key.
+2. Open the demo, tap ⚙️, paste the key, tap Save.
+3. Ask anything — replies now come from Gemini, with the last few messages kept as context.
 
 ## 👨‍💻 Author
 

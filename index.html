@@ -19,13 +19,26 @@
       </div>
       <div class="header-info">
         <h1 class="bot-name" id="botName">SmartBot</h1>
-        <span class="bot-status">Online • Always ready</span>
+        <span class="bot-status" id="botStatus">Online • Always ready</span>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSettings()" title="AI Settings">⚙️</button>
         <button class="icon-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
         <button class="icon-btn" onclick="clearChat()" title="Clear Chat">🗑️</button>
         <button class="icon-btn" onclick="downloadChat()" title="Download Chat">💾</button>
       </div>
+    </div>
+
+    <!-- AI Settings -->
+    <div class="settings-panel" id="settingsPanel">
+      <p class="settings-title">🤖 Real AI — free Gemini key</p>
+      <p class="settings-text">Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, paste it here — it stays in your browser only. Without a key, SmartBot uses its built-in replies.</p>
+      <div class="settings-row">
+        <input type="password" id="geminiKeyInput" placeholder="Paste Gemini API key…" autocomplete="off" />
+        <button class="settings-btn" onclick="saveGeminiKey()">Save</button>
+        <button class="settings-btn ghost" onclick="clearGeminiKey()">Remove</button>
+      </div>
+      <p class="settings-status" id="aiStatus"></p>
     </div>
 
     <!-- Chatbox -->
