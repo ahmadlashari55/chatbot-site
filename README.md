@@ -6,7 +6,7 @@ A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers com
 
 ## ✨ Features
 
-- **Real AI (optional, free)** — add a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) via the ⚙️ button and SmartBot answers any question with Gemini (models tried: `gemini-2.5-flash`, then `gemini-2.0-flash`). The key stays in your browser's localStorage only — it is never sent anywhere except Google's API. No key? The bot still works with its built-in replies.
+- **Real AI — free, no key needed** — anything the built-in brain can't answer goes to Pollinations free AI (about 100 replies a day per connection, no signup). For better answers and no daily limit, optionally add a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) via the ⚙️ button (models tried: `gemini-2.5-flash`, then `gemini-2.0-flash`). The key stays in your browser's localStorage only — it is never sent anywhere except Google's API.
 - **Live weather** — ask "weather in Lahore" (or any city; defaults to Rahim Yar Khan) and get real current conditions from Open-Meteo. No key needed.
 - **Safe math** — `What is 12 + 8?` or `(2+3)*4` is solved by a built-in parser, not `eval()` — no code-injection risk. Supports `+ - * / % ^` and brackets.
 - **Smart keyword matching** — greetings match whole words only, so "this" no longer triggers the "hi" reply.
@@ -25,7 +25,9 @@ A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers com
 - CSS (`style.css`)
 - Vanilla JavaScript (`script.js`) — no frameworks, no dependencies
 - Google Fonts: Space Mono and DM Sans
-- Optional: Google Gemini API (free tier), Open-Meteo API (free, no key)
+- Optional: Google Gemini API (free tier), Open-Meteo API (free, no key), Pollinations AI (free, no key)
+
+## 📁 Files
 
 ## 📁 Files
 
@@ -52,11 +54,15 @@ python3 -m http.server
 
 Then open http://localhost:8000 in your browser.
 
-## 🔑 Switch on real AI (free)
+## 🔑 Better AI (optional, free)
+
+AI already works with no key at all (Pollinations, ~100 replies a day). For better answers and no daily limit:
 
 1. Open https://aistudio.google.com/apikey and create a free API key.
 2. Open the demo, tap ⚙️, paste the key, tap Save.
 3. Ask anything — replies now come from Gemini, with the last few messages kept as context.
+
+Other free options if Gemini asks for billing: a free key from [Groq](https://console.groq.com/keys) or [OpenRouter](https://openrouter.ai/keys) (both free, no card) can be wired in the same way — ask and I'll add it.
 
 ## 👨‍💻 Author
 

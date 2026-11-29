@@ -1,7 +1,7 @@
-// ========== SmartBot — rule-based brain + optional Gemini AI + live weather ==========
+// ========== SmartBot — rule-based brain + free AI + live weather ==========
 // Fast local replies (time, jokes, math...) answer instantly, no key needed.
-// Anything else goes to Google Gemini (free tier) when an API key is saved.
-// No key? The bot still works with its built-in replies.
+// Anything else goes to free AI: Pollinations (no key at all) or Gemini
+// if a key is saved in settings. No key? The bot still works.
 const BOT_NAME = "SmartBot";
 const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]; // tried in order
 const GEMINI_KEY_STORAGE = "smartbot_gemini_key";
@@ -28,11 +28,8 @@ function detectSystemDarkMode() {
 
 function showWelcomeMessage() {
   setTimeout(() => {
-    const aiOn = !!getGeminiKey();
     addMessage(`👋 Hello! I'm <strong>${BOT_NAME}</strong>, your smart assistant.<br>` +
-      (aiOn
-        ? `AI mode is <strong>ON</strong> — ask me anything, I'll really think about it!`
-        : `Ask me anything — or tap ⚙️ to add a free Gemini key and switch on real AI!`), "bot");
+      `AI mode is <strong>ON</strong> — free, no key needed. Ask me anything!`, "bot");
   }, 500);
 }
 
@@ -71,8 +68,8 @@ function setAiStatus(text, isError) {
 function updateAiStatus() {
   const on = !!getGeminiKey();
   const status = document.getElementById("botStatus");
-  if (status) status.textContent = on ? "Online • AI ready 🤖" : "Online • Rule-based";
-  setAiStatus(on ? "✅ Gemini key saved — AI mode is ON." : "AI is off — add a free Gemini key to switch it on.", false);
+  if (status) status.textContent = "Online • AI ready 🤖";
+  setAiStatus(on ? "✅ Gemini key saved — using Gemini for best answers." : "✅ Free AI is ON (no key needed). Optional: add a Gemini key for better answers.", false);
 }
 
 // ========== HELPERS ==========
@@ -177,8 +174,10 @@ async function respond() {
     reply = getLocalReply(message);
     // 2. Live weather (free Open-Meteo API, no key needed).
     if (reply === null && /weather/i.test(message)) reply = await getWeatherReply(message);
-    // 3. Real AI via Gemini when a key is saved.
+    // 3. Real AI: Gemini first when a key is saved (best quality),
+    //    otherwise free Pollinations AI — no key needed at all.
     if (reply === null && getGeminiKey()) reply = await askGemini(message);
+    if (reply === null) reply = await askPollinations(message);
     // 4. Friendly fallback.
     if (reply === null) {
       reply = getFallbackReply(message);
@@ -222,7 +221,7 @@ function getLocalReply(message) {
     😂 Jokes<br>
     🧮 Simple math (safe, no eval)<br>
     🌦️ Live weather — try "weather in Lahore"<br>
-    🤖 Anything else — with a free Gemini key (tap ⚙️)<br>
+    🤖 Anything else — free AI answers it, no key needed<br>
     Just ask me anything!`;
 
   // Time & Date
@@ -273,8 +272,8 @@ function getLocalReply(message) {
 function getFallbackReply(message) {
   const defaults = [
     `Hmm, interesting! Tell me more about "${escapeHtml(message)}" 🤔`,
-    `I don't have a built-in answer for that yet. Add a free Gemini key (tap ⚙️) and I'll answer anything with real AI!`,
-    `That's a great question! With AI mode on (⚙️ → Gemini key), I could answer this properly. 😊`
+    `I couldn't reach the free AI just now — it allows 100 replies a day per connection. Try again in a bit!`,
+    `That's a great question! My AI service is taking a break — try again in a moment. 😊`
   ];
   return defaults[Math.floor(Math.random() * defaults.length)];
 }
@@ -298,6 +297,23 @@ async function getWeatherReply(message) {
       `💧 Humidity: ${c.relative_humidity_2m}%<br>💨 Wind: ${c.wind_speed_10m} km/h`;
   } catch (e) {
     return "I couldn't reach the weather service right now. Check your connection and try again.";
+  }
+}
+
+// ========== FREE AI — Pollinations (no key, no signup) ==========
+// Free tier: ~100 replies a day per IP. Returns null on limit/error so the
+// bot falls back gracefully instead of showing an error page.
+async function askPollinations(message) {
+  try {
+    const context = chatHistory.slice(-6).map(t => `${t.role === "user" ? "User" : "SmartBot"}: ${t.text}`).join("\n");
+    const prompt = `You are SmartBot, a friendly AI chat assistant created by Ahmad Lashari, a web developer from Pakistan. Answer briefly and helpfully, in the same language as the user.\n\n${context}\nUser: ${message}\nSmartBot:`;
+    const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=openai`);
+    if (!res.ok) return null;
+    const text = (await res.text()).trim();
+    if (!text || /free limit reached/i.test(text)) return null;
+    return renderMarkdown(text);
+  } catch (e) {
+    return null;
   }
 }
 
