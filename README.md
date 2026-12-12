@@ -29,8 +29,6 @@ A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers com
 
 ## 📁 Files
 
-## 📁 Files
-
 | File | What it is |
 | --- | --- |
 | `index.html` | Page structure: header, AI settings panel, chatbox, quick replies, and input area |
