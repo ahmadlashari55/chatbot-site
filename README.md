@@ -19,6 +19,10 @@ A single-page chatbot web app by Ahmad Lashari. SmartBot greets you, answers com
 - **Sound toggle** — a short notification beep when the bot replies (can be muted).
 - **Emoji shortcuts** — `:)`, `:D`, `:(`, `<3`, `:o`, and `:p` are converted to emoji.
 
+## 📸 Screenshots
+
+![SmartBot chat interface](screenshots/chat-ui.png)
+
 ## 🛠️ Tech Stack
 
 - HTML (`index.html`)
